@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - FuelGo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">⛽ Fuel<span>Go</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Fuel</a>
+        <a href="track.html" class="active">Track Order</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="card">
+    <h2>Track Your Order</h2>
+
+    <div class="status-steps">
+        <div class="step done">
+            <div class="step-dot">✓</div>
+            <div class="step-label">Order Confirmed</div>
+        </div>
+        <div class="step done">
+            <div class="step-dot">✓</div>
+            <div class="step-label">Driver Assigned</div>
+        </div>
+        <div class="step active" id="step-otw">
+            <div class="step-dot">🚗</div>
+            <div class="step-label">On the Way</div>
+        </div>
+        <div class="step" id="step-delivered">
+            <div class="step-dot">⛽</div>
+            <div class="step-label">Delivered</div>
+        </div>
+    </div>
+
+    <p style="text-align:center;color:#f7971e;font-weight:700;margin-bottom:20px;">
+        Estimated arrival: <span id="eta-countdown">12 min</span>
+    </p>
+
+    <p class="map-hint">🚗 Live driver location updates every 3 seconds</p>
+    <div id="track-map"></div>
+
+    <div class="summary-box" style="margin-top:20px;">
+        <div class="summary-row"><span>Order ID</span><span>#FG-20260314-001</span></div>
+        <div class="summary-row"><span>Driver</span><span>Ravi Kumar · ⭐ 4.8</span></div>
+        <div class="summary-row"><span>Vehicle</span><span>TN 01 AB 1234</span></div>
+        <div class="summary-row"><span>Fuel</span><span>Petrol · 10 L</span></div>
+        <div class="summary-row total"><span>Total Paid</span><span>₹1,016.20</span></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 FuelGo. All rights reserved. | <a href="contact.html">Support</a></p>
+</footer>
+
+<script>
+    let map, driverMarker, etaMin = 12;
+    const driverPath = [
+        { lat: 28.6050, lng: 77.1950 },
+        { lat: 28.6080, lng: 77.2010 },
+        { lat: 28.6110, lng: 77.2060 },
+        { lat: 28.6139, lng: 77.2090 },
+        { lat: 28.6160, lng: 77.2120 },
+        { lat: 28.6180, lng: 77.2150 }
+    ];
+    let pathIndex = 0;
+
+    function initMap() {
+        const userPos = { lat: 28.6200, lng: 77.2180 };
+        map = new google.maps.Map(document.getElementById('track-map'), {
+            center: driverPath[0], zoom: 14, mapTypeControl: false
+        });
+        new google.maps.Marker({
+            position: userPos, map, title: 'Your Location',
+            icon: 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png'
+        });
+        driverMarker = new google.maps.Marker({
+            position: driverPath[0], map, title: 'Driver',
+            icon: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'
+        });
+        setInterval(() => {
+            pathIndex = (pathIndex + 1) % driverPath.length;
+            driverMarker.setPosition(driverPath[pathIndex]);
+            map.panTo(driverPath[pathIndex]);
+            if (etaMin > 1) {
+                etaMin--;
+                document.getElementById('eta-countdown').textContent = etaMin + ' min';
+            } else {
+                document.getElementById('eta-countdown').textContent = 'Arriving now!';
+                document.getElementById('step-otw').classList.remove('active');
+                document.getElementById('step-delivered').classList.add('done');
+            }
+        }, 3000);
+    }
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
+</body>
+</html>

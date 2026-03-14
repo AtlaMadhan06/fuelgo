@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - FuelGo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">⛽ Fuel<span>Go</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="order.html">Order Fuel</a>
+        <a href="track.html">Track Order</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+</header>
+
+<div class="card">
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+
+        <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <div>
+                    <strong>Phone</strong><br>
+                    +91 98765 43210<br>
+                    <small style="color:#aaa;">Mon–Sun, 6am–10pm</small>
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="icon">✉️</span>
+                <div>
+                    <strong>Email</strong><br>
+                    support@fuelgo.in
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <div>
+                    <strong>Head Office</strong><br>
+                    12, Fuel Park Road,<br>
+                    New Delhi – 110001
+                </div>
+            </div>
+            <div class="info-item">
+                <span class="icon">⏰</span>
+                <div>
+                    <strong>Delivery Hours</strong><br>
+                    6:00 AM – 10:00 PM
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject">
+                        <option>Order Issue</option>
+                        <option>Payment Problem</option>
+                        <option>Driver Feedback</option>
+                        <option>General Enquiry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Describe your issue..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+    <p>© 2026 FuelGo. All rights reserved. | <a href="contact.html">Support</a></p>
+</footer>
+
+<script>
+    function submitForm(e) {
+        e.preventDefault();
+        const t = document.getElementById('toast');
+        t.textContent = "Message sent! We'll get back to you within 24 hours.";
+        t.className = 'toast show success';
+        setTimeout(() => t.classList.remove('show'), 4000);
+        e.target.reset();
+    }
+</script>
+</body>
+</html>

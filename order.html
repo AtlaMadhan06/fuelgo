@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Fuel - FuelGo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">⛽ Fuel<span>Go</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="order.html" class="active">Order Fuel</a>
+        <a href="track.html">Track Order</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="card">
+    <h2>Step 1 — Select Fuel Type &amp; Quantity</h2>
+    <div class="fuel-cards" style="margin-bottom:24px;">
+        <div class="fuel-card" onclick="selectFuel(this,'Petrol',96.72)">
+            <div class="fuel-icon">🔴</div>
+            <h3>Petrol</h3>
+            <div class="price">₹96.72/L</div>
+        </div>
+        <div class="fuel-card" onclick="selectFuel(this,'Diesel',89.62)">
+            <div class="fuel-icon">🟡</div>
+            <h3>Diesel</h3>
+            <div class="price">₹89.62/L</div>
+        </div>
+        <div class="fuel-card" onclick="selectFuel(this,'Premium Petrol',104.50)">
+            <div class="fuel-icon">🟢</div>
+            <h3>Premium Petrol</h3>
+            <div class="price">₹104.50/L</div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="quantity">Quantity (Litres)</label>
+            <input type="number" id="quantity" min="5" max="200" value="10" oninput="updateSummary()">
+        </div>
+        <div class="form-group">
+            <label for="vehicle">Vehicle Type</label>
+            <select id="vehicle">
+                <option>Car</option>
+                <option>Bike</option>
+                <option>Truck</option>
+                <option>Generator</option>
+                <option>Other</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Step 2 — Delivery Location</h2>
+    <p class="map-hint">📍 Click on the map to pin your location, or use the button to auto-detect.</p>
+    <div id="map"></div>
+    <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" placeholder="Enter your full address" required>
+    </div>
+    <button class="btn btn-primary" onclick="detectLocation()">📍 Use My Current Location</button>
+</div>
+
+<div class="card">
+    <h2>Step 3 — Payment</h2>
+
+    <div class="summary-box">
+        <div class="summary-row"><span>Fuel Type</span><span id="sum-fuel">Petrol</span></div>
+        <div class="summary-row"><span>Quantity</span><span id="sum-qty">10 L</span></div>
+        <div class="summary-row"><span>Rate</span><span id="sum-rate">₹96.72/L</span></div>
+        <div class="summary-row"><span>Delivery Charge</span><span>₹49.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="sum-total">₹1,016.20</span></div>
+    </div>
+
+    <div class="payment-methods">
+        <div class="pay-option" onclick="selectPay(this,'upi')">
+            <div class="pay-icon">📱</div>
+            <span>UPI</span>
+        </div>
+        <div class="pay-option" onclick="selectPay(this,'card')">
+            <div class="pay-icon">💳</div>
+            <span>Card</span>
+        </div>
+        <div class="pay-option" onclick="selectPay(this,'netbanking')">
+            <div class="pay-icon">🏦</div>
+            <span>Net Banking</span>
+        </div>
+        <div class="pay-option" onclick="selectPay(this,'cod')">
+            <div class="pay-icon">💵</div>
+            <span>Cash on Delivery</span>
+        </div>
+    </div>
+
+    <div class="pay-details" id="details-upi">
+        <div class="form-group">
+            <label>UPI ID</label>
+            <input type="text" id="upi-id" placeholder="yourname@upi">
+        </div>
+        <p style="font-size:0.85rem;color:#888;margin-bottom:16px;">You will receive a payment request on your UPI app.</p>
+    </div>
+
+    <div class="pay-details" id="details-card">
+        <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" id="card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Expiry (MM/YY)</label>
+                <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+                <label>CVV</label>
+                <input type="password" id="card-cvv" placeholder="•••" maxlength="3">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Name on Card</label>
+            <input type="text" id="card-name" placeholder="Full name">
+        </div>
+    </div>
+
+    <div class="pay-details" id="details-netbanking">
+        <div class="form-group">
+            <label>Select Bank</label>
+            <select id="bank-select">
+                <option value="">-- Choose your bank --</option>
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Kotak Mahindra Bank</option>
+                <option>Punjab National Bank</option>
+                <option>Other</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="pay-details" id="details-cod">
+        <p style="background:#fff8ee;border:1.5px solid #f7971e;border-radius:8px;padding:14px;font-size:0.95rem;color:#555;">
+            💵 Pay in cash when the driver arrives. Please keep exact change ready.
+        </p>
+    </div>
+
+    <button class="btn btn-primary" onclick="placeOrder()" style="width:100%;margin-top:8px;font-size:1.1rem;padding:16px;">
+        Place Order &amp; Pay
+    </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+    <p>© 2026 FuelGo. All rights reserved. | <a href="contact.html">Support</a></p>
+</footer>
+
+<script>
+    let map, marker;
+    let selectedFuel = 'Petrol', selectedRate = 96.72;
+    let selectedPayMethod = '';
+
+    function initMap() {
+        const defaultPos = { lat: 28.6139, lng: 77.2090 };
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: defaultPos, zoom: 13, mapTypeControl: false
+        });
+        marker = new google.maps.Marker({ position: defaultPos, map, draggable: true, title: 'Delivery Location' });
+        map.addListener('click', (e) => {
+            marker.setPosition(e.latLng);
+            reverseGeocode(e.latLng.lat(), e.latLng.lng());
+        });
+        marker.addListener('dragend', (e) => {
+            reverseGeocode(e.latLng.lat(), e.latLng.lng());
+        });
+    }
+
+    function detectLocation() {
+        if (!navigator.geolocation) return showToast('Geolocation not supported', 'error');
+        navigator.geolocation.getCurrentPosition(pos => {
+            const latlng = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            map.setCenter(latlng); marker.setPosition(latlng);
+            reverseGeocode(latlng.lat, latlng.lng);
+        }, () => showToast('Could not get location', 'error'));
+    }
+
+    function reverseGeocode(lat, lng) {
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode({ location: { lat, lng } }, (results, status) => {
+            if (status === 'OK' && results[0])
+                document.getElementById('address').value = results[0].formatted_address;
+        });
+    }
+
+    function selectFuel(el, name, rate) {
+        document.querySelectorAll('.fuel-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedFuel = name; selectedRate = rate;
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const qty = parseFloat(document.getElementById('quantity').value) || 0;
+        document.getElementById('sum-fuel').textContent = selectedFuel;
+        document.getElementById('sum-qty').textContent = qty + ' L';
+        document.getElementById('sum-rate').textContent = '₹' + selectedRate.toFixed(2) + '/L';
+        document.getElementById('sum-total').textContent = '₹' + ((qty * selectedRate) + 49).toFixed(2);
+    }
+
+    function selectPay(el, method) {
+        document.querySelectorAll('.pay-option').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.pay-details').forEach(d => d.classList.remove('show'));
+        el.classList.add('active');
+        selectedPayMethod = method;
+        document.getElementById('details-' + method).classList.add('show');
+    }
+
+    function formatCard(input) {
+        let v = input.value.replace(/\D/g, '').substring(0, 16);
+        input.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function placeOrder() {
+        const address = document.getElementById('address').value.trim();
+        if (!address) return showToast('Please set a delivery address', 'error');
+        if (!selectedPayMethod) return showToast('Please select a payment method', 'error');
+        if (selectedPayMethod === 'upi' && !document.getElementById('upi-id').value.trim())
+            return showToast('Please enter your UPI ID', 'error');
+        if (selectedPayMethod === 'card') {
+            if (!document.getElementById('card-num').value.trim() ||
+                !document.getElementById('card-exp').value.trim() ||
+                !document.getElementById('card-cvv').value.trim())
+                return showToast('Please fill in all card details', 'error');
+        }
+        showToast('Order placed! Redirecting to tracking...', 'success');
+        setTimeout(() => { window.location.href = 'track.html'; }, 2000);
+    }
+
+    function showToast(msg, type) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'toast show ' + (type || '');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    window.onload = updateSummary;
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
+</body>
+</html>
